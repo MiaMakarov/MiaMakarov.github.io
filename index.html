@@ -4,61 +4,71 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mia Grace Makarov | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f0f14;
-      --bg-alt: #16161d;
-      --text: #eaeaf0;
-      --text-muted: #9a9aa8;
-      --accent: #7c9eff;
-      --border: #26262f;
-      --max-width: 900px;
+      --navy: #0d2440;
+      --ocean: #1b4f80;
+      --sea: #2f7dbf;
+      --sky: #d9eaf8;
+      --foam: #f4f9fe;
+      --ink: #12263d;
+      --muted: #4a6079;
+      --line: #c6dbee;
+      --max-width: 960px;
     }
- 
-    * {
-      box-sizing: border-box;
-    }
- 
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-stretch: 100%;
+      background: var(--foam);
+      color: var(--ink);
       line-height: 1.6;
+      font-size: 1.05rem;
     }
- 
-    a {
-      color: var(--accent);
-      text-decoration: none;
+
+    a { color: var(--ocean); }
+    a:hover { color: var(--navy); }
+    a:focus-visible, .button:focus-visible {
+      outline: 3px solid var(--sea);
+      outline-offset: 3px;
+      border-radius: 4px;
     }
- 
-    a:hover {
-      text-decoration: underline;
-    }
- 
+
+    /* Navigation */
     header {
-      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      background: var(--bg);
-      z-index: 10;
+      z-index: 20;
+      background: rgba(13, 36, 64, 0.92);
+      backdrop-filter: blur(6px);
     }
- 
+
     nav {
-      max-width: var(--max-width);
+      max-width: calc(var(--max-width) + 3rem);
       margin: 0 auto;
+      padding: 0.9rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1rem 1.5rem;
     }
- 
+
     nav .logo {
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--text);
+      white-space: nowrap;
+      color: #fff;
+      font-weight: 750;
+      font-stretch: 115%;
+      font-size: 1.05rem;
+      text-decoration: none;
     }
- 
+
     nav ul {
       list-style: none;
       display: flex;
@@ -66,149 +76,228 @@
       margin: 0;
       padding: 0;
     }
- 
-    nav ul li a {
-      color: var(--text-muted);
+
+    nav ul a {
+      color: #b9d3ec;
+      text-decoration: none;
       font-size: 0.95rem;
     }
- 
-    nav ul li a:hover {
-      color: var(--text);
-      text-decoration: none;
+
+    nav ul a:hover { color: #fff; }
+
+    /* Hero: the sea scene */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #bcdaf3 0%, #e3f0fb 62%, #e3f0fb 100%);
+      padding: 5rem 1.5rem 0;
     }
- 
-    section {
+
+    .hero-text {
       max-width: var(--max-width);
       margin: 0 auto;
-      padding: 4rem 1.5rem;
+      position: relative;
+      z-index: 2;
     }
- 
-    #hero {
-      padding-top: 6rem;
-      padding-bottom: 5rem;
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 7vw, 4.6rem);
+      line-height: 1;
+      font-weight: 800;
+      font-stretch: 122%;
+      letter-spacing: -0.01em;
+      color: var(--navy);
     }
- 
-    #hero h1 {
-      font-size: 2.5rem;
-      margin: 0 0 0.5rem;
-    }
- 
-    #hero .tagline {
+
+    .hero .tagline {
+      margin: 1rem 0 1.75rem;
+      max-width: 34ch;
       font-size: 1.2rem;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
+      color: var(--muted);
     }
- 
-    #hero .cta {
+
+    .button {
       display: inline-block;
-      padding: 0.6rem 1.4rem;
-      border: 1px solid var(--accent);
-      border-radius: 6px;
-      color: var(--accent);
-      font-weight: 600;
-    }
- 
-    #hero .cta:hover {
-      background: var(--accent);
-      color: var(--bg);
+      padding: 0.7rem 1.4rem;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 999px;
+      font-weight: 650;
       text-decoration: none;
     }
- 
+
+    .button:hover { background: var(--ocean); color: #fff; }
+
+    .scene {
+      position: relative;
+      height: 300px;
+      margin: -1rem -1.5rem 0;
+    }
+
+    .scene svg { display: block; position: absolute; }
+
+    .cloud { fill: #ffffff; opacity: 0.85; }
+
+    .ship {
+      width: min(560px, 88vw);
+      left: 50%;
+      bottom: 74px;
+      transform: translateX(-30%);
+      animation: bob 5s ease-in-out infinite;
+      transform-origin: 50% 100%;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateX(-30%) translateY(0) rotate(-0.6deg); }
+      50%      { transform: translateX(-30%) translateY(6px) rotate(0.6deg); }
+    }
+
+    .waves {
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 140px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ship { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Sections */
+    main section {
+      max-width: calc(var(--max-width) + 3rem);
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+
     h2 {
-      font-size: 1.6rem;
-      margin-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.5rem;
+      margin: 0 0 1.5rem;
+      font-size: 2rem;
+      font-weight: 780;
+      font-stretch: 118%;
+      color: var(--navy);
     }
- 
-    #about p {
-      color: var(--text-muted);
-      max-width: 65ch;
-    }
- 
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.5rem;
-    }
- 
-    .project-card {
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-    }
- 
-    .project-card h3 {
-      margin: 0 0 0.5rem;
+
+    .about p {
+      max-width: 62ch;
+      margin: 0;
+      color: var(--muted);
       font-size: 1.1rem;
     }
- 
-    .project-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      flex-grow: 1;
+
+    /* Projects */
+    .projects {
+      max-width: none !important;
+      background: var(--navy);
+      color: #e4effa;
     }
- 
-    .project-card .links {
-      margin-top: 1rem;
+
+    .projects-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .projects h2 { color: #fff; }
+
+    .project {
+      display: grid;
+      padding: 2rem 0;
+      border-top: 1px solid rgba(185, 211, 236, 0.25);
+    }
+
+    .project:last-child { border-bottom: 1px solid rgba(185, 211, 236, 0.25); }
+
+    .project h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.45rem;
+      font-weight: 720;
+      font-stretch: 110%;
+      color: #fff;
+    }
+
+    .project p {
+      margin: 0 0 0.9rem;
+      max-width: 58ch;
+      color: #b9d3ec;
+    }
+
+    .tools {
       display: flex;
-      gap: 1rem;
-      font-size: 0.9rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0;
+      margin: 0 0 1rem;
+      list-style: none;
     }
- 
+
+    .tools li {
+      font-size: 0.85rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(47, 125, 191, 0.35);
+      color: #e4effa;
+    }
+
+    .project a { color: #8ec5f2; font-weight: 600; }
+    .project a:hover { color: #fff; }
+
+
+    /* Skills */
     .skills-list {
       display: flex;
       flex-wrap: wrap;
       gap: 0.6rem;
       padding: 0;
+      margin: 0;
       list-style: none;
     }
- 
+
     .skills-list li {
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
+      padding: 0.4rem 0.95rem;
       border-radius: 999px;
-      padding: 0.35rem 0.9rem;
-      font-size: 0.9rem;
-      color: var(--text-muted);
+      background: var(--sky);
+      color: var(--navy);
+      font-size: 0.95rem;
     }
- 
-    #contact ul {
+
+    /* Contact */
+    .contact ul {
       list-style: none;
       padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.6rem;
     }
- 
-    #contact li {
-      margin-bottom: 0.5rem;
-    }
- 
+
+    .contact li { color: var(--muted); }
+
     footer {
+      background: var(--navy);
+      color: #8fb2d4;
       text-align: center;
-      color: var(--text-muted);
       font-size: 0.85rem;
       padding: 2rem 1.5rem;
-      border-top: 1px solid var(--border);
     }
- 
-    @media (max-width: 600px) {
-      nav ul {
-        gap: 1rem;
-      }
- 
-      #hero h1 {
-        font-size: 2rem;
+
+    @media (max-width: 700px) {
+      nav ul { gap: 0.9rem; }
+      nav ul a { font-size: 0.85rem; }
+      .scene { height: 230px; }
+      .ship { bottom: 78px; transform: translateX(-50%); animation-name: bob-small; }
+      @keyframes bob-small {
+        0%, 100% { transform: translateX(-50%) translateY(0) rotate(-0.6deg); }
+        50%      { transform: translateX(-50%) translateY(5px) rotate(0.6deg); }
       }
     }
   </style>
 </head>
 <body>
- 
+
   <header>
-    <nav>
-      <span class="logo">Mia Makarov</span>
+    <nav aria-label="Main">
+      <a class="logo" href="#top">Mia Makarov</a>
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
@@ -217,81 +306,149 @@
       </ul>
     </nav>
   </header>
- 
-  <section id="hero">
-    <h1>Hi, I'm Mia Makarov</h1>
-    <p class="tagline">Maritime operations professional, Master of Management in Analytics candidate at McGill.</p>
-    <a class="cta" href="#projects">View my work</a>
-  </section>
- 
-  <section id="about">
-    <h2>About</h2>
-    <p>
-      I am new student at McGill, pursuing a Master of Management in Analytics. My background is in shipping — weather routing and performance monitoring cargo ships. I have a Bachelor of Science with a major in Math and a minor in Psychology. With this Master's, I will gain cutting-edge data management skills that will advance my career in the maritime industry.
-    </p>
-  </section>
- 
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="projects-grid">
- 
-      <div class="project-card">
-        <h3>Project One</h3>
-        <p>Coming soon — check back for a project sample.</p>
-        <div class="links">
-          <a href="#">Live Demo</a>
-          <a href="#">GitHub</a>
-        </div>
-      </div>
 
-      <div class="project-card">
-        <h3>Project Two</h3>
-        <p>Coming soon — check back for a project sample.</p>
-        <div class="links">
-          <a href="#">Live Demo</a>
-          <a href="#">GitHub</a>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <h3>Project Three</h3>
-        <p>Coming soon — check back for a project sample.</p>
-        <div class="links">
-          <a href="#">Live Demo</a>
-          <a href="#">GitHub</a>
-        </div>
-      </div>
- 
+  <div class="hero" id="top">
+    <div class="hero-text">
+      <h1>Hi, I'm Mia Makarov</h1>
+      <p class="tagline">Maritime operations professional and Master of Management in Analytics candidate at McGill.</p>
+      <a class="button" href="#projects">View my work</a>
     </div>
-  </section>
- 
-  <section id="skills">
-    <h2>Skills</h2>
-    <ul class="skills-list">
-      <li>Python</li>
-      <li>HTML/CSS</li>
-      <li>JavaScript</li>
-      <li>Git &amp; GitHub</li>
-      <li>SQL</li>
-      <li>Data Analysis</li>
-      <li>Vessel Performance Analysis</li>
-      <li>Weather Routing</li>
-      <li>Data Quality & Validation </li>
-    </ul>
-  </section>
- 
-  <section id="contact">
-    <h2>Contact</h2>
-    <ul>
-      <li>Email: <a href="mailto:miagracecharlotte00@gmail.com">miagracecharlotte00@gmail.com</a></li>
-      <li>GitHub: <a href="https://github.com/MiaMakarov" target="_blank" rel="noopener">github.com/MiaMakarov</a></li>
-      <li>LinkedIn: <a href="https://www.linkedin.com/in/mia-scalabrin" target="_blank" rel="noopener">linkedin.com/in/mia-scalabrin</a></li>
-    </ul>
-  </section>
- 
+
+    <div class="scene" aria-hidden="true">
+      <!-- Clouds -->
+      <svg viewBox="0 0 200 60" style="width:180px; left:8%; top:10px;">
+        <g class="cloud"><ellipse cx="60" cy="38" rx="45" ry="18"/><ellipse cx="100" cy="28" rx="38" ry="24"/><ellipse cx="140" cy="40" rx="40" ry="16"/></g>
+      </svg>
+      <svg viewBox="0 0 200 60" style="width:130px; right:10%; top:40px;">
+        <g class="cloud"><ellipse cx="60" cy="38" rx="45" ry="18"/><ellipse cx="100" cy="28" rx="38" ry="24"/><ellipse cx="140" cy="40" rx="40" ry="16"/></g>
+      </svg>
+
+      <!-- Cartoon container ship (original drawing) -->
+      <svg class="ship" viewBox="0 0 560 220">
+        <!-- smoke -->
+        <g fill="#ffffff" opacity="0.9">
+          <circle cx="112" cy="22" r="10"/>
+          <circle cx="96" cy="12" r="8"/>
+          <circle cx="80" cy="8" r="6"/>
+        </g>
+        <!-- funnel -->
+        <path d="M104 40 L132 40 L128 92 L108 92 Z" fill="#1b4f80"/>
+        <rect x="106" y="54" width="24" height="9" fill="#ffffff"/>
+        <path d="M102 34 L134 34 L132 42 L104 42 Z" fill="#0d2440"/>
+        <!-- bridge / accommodation -->
+        <rect x="58" y="70" width="86" height="80" rx="6" fill="#ffffff"/>
+        <rect x="50" y="64" width="102" height="12" rx="4" fill="#e3f0fb"/>
+        <g fill="#2f7dbf">
+          <rect x="66" y="84" width="12" height="10" rx="2"/><rect x="84" y="84" width="12" height="10" rx="2"/><rect x="102" y="84" width="12" height="10" rx="2"/><rect x="120" y="84" width="12" height="10" rx="2"/>
+          <rect x="66" y="104" width="12" height="10" rx="2"/><rect x="84" y="104" width="12" height="10" rx="2"/><rect x="102" y="104" width="12" height="10" rx="2"/><rect x="120" y="104" width="12" height="10" rx="2"/>
+          <rect x="66" y="124" width="12" height="10" rx="2"/><rect x="84" y="124" width="12" height="10" rx="2"/><rect x="102" y="124" width="12" height="10" rx="2"/><rect x="120" y="124" width="12" height="10" rx="2"/>
+        </g>
+        <!-- containers -->
+        <g stroke="#0d2440" stroke-opacity="0.25" stroke-width="1.5">
+          <rect x="160" y="108" width="62" height="42" rx="3" fill="#2f7dbf"/>
+          <rect x="224" y="108" width="62" height="42" rx="3" fill="#7fb8e6"/>
+          <rect x="288" y="108" width="62" height="42" rx="3" fill="#1b4f80"/>
+          <rect x="352" y="108" width="62" height="42" rx="3" fill="#a9d1f2"/>
+          <rect x="416" y="108" width="52" height="42" rx="3" fill="#2f7dbf"/>
+          <rect x="192" y="66" width="62" height="42" rx="3" fill="#a9d1f2"/>
+          <rect x="256" y="66" width="62" height="42" rx="3" fill="#2f7dbf"/>
+          <rect x="320" y="66" width="62" height="42" rx="3" fill="#7fb8e6"/>
+          <rect x="384" y="66" width="56" height="42" rx="3" fill="#1b4f80"/>
+          <rect x="288" y="24" width="62" height="42" rx="3" fill="#1b4f80"/>
+          <rect x="352" y="24" width="62" height="42" rx="3" fill="#a9d1f2"/>
+        </g>
+        <g stroke="#ffffff" stroke-opacity="0.35" stroke-width="2">
+          <path d="M175 114 V144 M190 114 V144 M205 114 V144"/>
+          <path d="M303 114 V144 M318 114 V144 M333 114 V144"/>
+          <path d="M271 72 V102 M286 72 V102 M301 72 V102"/>
+          <path d="M399 72 V102 M414 72 V102 M429 72 V102"/>
+          <path d="M303 30 V60 M318 30 V60 M333 30 V60"/>
+        </g>
+        <!-- hull -->
+        <path d="M20 150 L520 150 Q548 150 540 172 L520 206 L52 206 Q34 206 28 190 Z" fill="#0d2440"/>
+        <path d="M30 186 L532 186 L520 206 L52 206 Q36 206 30 192 Z" fill="#9e2f3a"/>
+        <rect x="20" y="148" width="520" height="6" rx="3" fill="#ffffff"/>
+        <!-- name on hull -->
+        <text x="470" y="176" font-family="Archivo, sans-serif" font-weight="700" font-size="14" fill="#ffffff" text-anchor="end">MIA M.</text>
+        <!-- bow wave -->
+        <path d="M512 204 Q540 196 556 206" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Waves -->
+      <svg class="waves" viewBox="0 0 1440 140" preserveAspectRatio="none">
+        <path d="M0 52 Q 90 30 180 52 T 360 52 T 540 52 T 720 52 T 900 52 T 1080 52 T 1260 52 T 1440 52 V140 H0 Z" fill="#7fb8e6"/>
+        <path d="M0 74 Q 120 54 240 74 T 480 74 T 720 74 T 960 74 T 1200 74 T 1440 74 V140 H0 Z" fill="#2f7dbf"/>
+        <path d="M0 100 Q 160 82 320 100 T 640 100 T 960 100 T 1280 100 T 1600 100 V140 H0 Z" fill="#1b4f80"/>
+      </svg>
+    </div>
+  </div>
+
+  <main>
+    <section class="about" id="about">
+      <h2>About</h2>
+      <p>
+        I am a new student at McGill, pursuing a Master of Management in Analytics. My background is in shipping — weather routing and performance monitoring cargo ships. I have a Bachelor of Science with a major in Math and a minor in Psychology. With this Master's, I will gain cutting-edge data management skills that will advance my career in the maritime industry.
+      </p>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="projects-inner">
+        <h2>Projects</h2>
+
+        <article class="project">
+          <div>
+            <h3>Ship fuel consumption</h3>
+            <p>Predicts yearly fuel consumption for real ships using 2024 EU MRV data. It extends a class assignment that used simulated voyage data, and compares linear regression, random forest and gradient boosting.</p>
+            <ul class="tools" aria-label="Tools">
+              <li>Python</li><li>scikit-learn</li><li>Random forest</li><li>Gradient boosting</li>
+            </ul>
+            <a href="https://github.com/MiaMakarov/ship-fuel-consumption-" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div>
+            <h3>Ship type classification</h3>
+            <p>Classifies ship photos into five types as a backup when AIS is unavailable, comparing a CNN built from scratch with ResNet-18 transfer learning.</p>
+            <ul class="tools" aria-label="Tools">
+              <li>Python</li><li>PyTorch</li><li>CNN</li><li>ResNet-18</li>
+            </ul>
+            <a href="https://github.com/MiaMakarov/ship-type-classification" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="skills" id="skills">
+      <h2>Skills</h2>
+      <ul class="skills-list">
+        <li>Python</li>
+        <li>SQL</li>
+        <li>scikit-learn</li>
+        <li>PyTorch</li>
+        <li>HTML/CSS</li>
+        <li>JavaScript</li>
+        <li>Git &amp; GitHub</li>
+        <li>Data Analysis</li>
+        <li>Vessel Performance Analysis</li>
+        <li>Weather Routing</li>
+        <li>Data Quality &amp; Validation</li>
+      </ul>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>Contact</h2>
+      <ul>
+        <li>Email: <a href="mailto:miagracecharlotte00@gmail.com">miagracecharlotte00@gmail.com</a></li>
+        <li>GitHub: <a href="https://github.com/MiaMakarov" target="_blank" rel="noopener">github.com/MiaMakarov</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/in/mia-makarov/" target="_blank" rel="noopener">linkedin.com/in/mia-makarov</a></li>
+      </ul>
+    </section>
+  </main>
+
   <footer>
     &copy; 2026 Mia Makarov. Built with HTML &amp; CSS, hosted on GitHub Pages.
   </footer>
- 
+
 </body>
-</html> 
+</html>
